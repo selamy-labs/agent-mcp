@@ -29,7 +29,7 @@ def test_pull_request_workflows_cancel_obsolete_runs() -> None:
         assert PR_GROUP in text, f"{path.name} must group PR runs by workflow and PR number"
         assert PR_CANCEL in text, f"{path.name} must cancel only pull_request runs"
 
-    assert checked == ["quality.yaml"]
+    assert checked == ["diagram-freshness.yml", "quality.yaml"]
 
 
 def main() -> int:
