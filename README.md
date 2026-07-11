@@ -18,22 +18,23 @@ independent Python packaging, its own CI + coverage gate, its own semver tags, a
 `uvx --from git+<repo>@<tag>` reproducible install — without the multi-package
 versioning mess of a monorepo. This repo gives them a single home for discovery and
 native, pinned distribution, so workloads add **one** marketplace instead of tracking
-five repos.
+six repos.
 
 ## Servers in the marketplace
 
-Defined in [`mcp-servers.json`](./mcp-servers.json), each pinned to a release tag:
+Defined in [`mcp-servers.json`](./mcp-servers.json), each pinned to a release tag.
+The marketplace currently exposes 7 named configurations backed by 6
+independently versioned repositories:
 
-| Server | Repo | What it does |
-|---|---|---|
-| `laneq` | [selamy-labs/laneq](https://github.com/selamy-labs/laneq) | Local SQLite priority queue for feeding directives to agents |
-| `reddit` | [selamy-labs/reddit-mcp](https://github.com/selamy-labs/reddit-mcp) | Terms-aware, read-only Reddit research as typed tools |
-| `dispatch` | [selamy-labs/dispatch-mcp](https://github.com/selamy-labs/dispatch-mcp) | Security-constrained dispatch of work to allowlisted lanes |
-| `memory` | [selamy-labs/memory-mcp](https://github.com/selamy-labs/memory-mcp) | Read/careful-write over the fleet markdown-memory store |
-| `telemetry` | [selamy-labs/telemetry-mcp](https://github.com/selamy-labs/telemetry-mcp) | Read-only queries over a configurable metrics backend (BigQuery-ready) |
-
-> `telemetry` is pinned to `@main` pending its first semver tag — see the open
-> follow-up to cut `v0.1.0` and re-pin.
+| Server | Repo | Pin | What it does |
+|---|---|---|---|
+| `laneq` | [selamy-labs/laneq](https://github.com/selamy-labs/laneq) | `v0.4.0` | Local SQLite priority queue for feeding directives to agents |
+| `reddit` | [selamy-labs/reddit-mcp](https://github.com/selamy-labs/reddit-mcp) | `v0.1.0` | Terms-aware, read-only Reddit research as typed tools |
+| `dispatch` | [selamy-labs/dispatch-mcp](https://github.com/selamy-labs/dispatch-mcp) | `v0.1.0` | Security-constrained dispatch of work to allowlisted lanes |
+| `memory` | [selamy-labs/memory-mcp](https://github.com/selamy-labs/memory-mcp) | `v0.1.0` | Read/careful-write over the fleet markdown-memory store |
+| `telemetry` | [selamy-labs/telemetry-mcp](https://github.com/selamy-labs/telemetry-mcp) | `v0.2.0` | Read-only queries over a configurable metrics backend (BigQuery-ready) |
+| `telemetry-emit` | [selamy-labs/telemetry-mcp](https://github.com/selamy-labs/telemetry-mcp) | `v0.2.0` | Write-scoped telemetry event emission for agent and CI instrumentation |
+| `dns` | [selamy-labs/dns-mcp](https://github.com/selamy-labs/dns-mcp) | `v0.1.0` | DNS provider operations exposed through typed MCP tools |
 
 ## Model
 
