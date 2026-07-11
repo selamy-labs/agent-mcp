@@ -36,6 +36,8 @@ jobs:
           exit "$fail"
       - name: Test PR workflow cancellation
         run: python3 scripts/test_pr_workflow_cancellation.py
+      - name: Test README server inventory sync
+        run: python3 scripts/test_readme_manifest_sync.py
 
   tests:
     name: Server Tests And Coverage
