@@ -22,7 +22,7 @@ six repos.
 
 ## Servers in the marketplace
 
-Defined in [`mcp-servers.json`](./mcp-servers.json), each pinned to a release tag.
+Defined in [`mcp-servers.json`](./mcp-servers.json), each pinned to a release revision.
 The marketplace currently exposes 7 named configurations backed by 6
 independently versioned repositories:
 
@@ -32,7 +32,7 @@ independently versioned repositories:
 | `reddit` | [selamy-labs/reddit-mcp](https://github.com/selamy-labs/reddit-mcp) | `v0.1.0` | Terms-aware, read-only Reddit research as typed tools |
 | `dispatch` | [selamy-labs/dispatch-mcp](https://github.com/selamy-labs/dispatch-mcp) | `v0.1.0` | Security-constrained dispatch of work to allowlisted lanes |
 | `memory` | [selamy-labs/memory-mcp](https://github.com/selamy-labs/memory-mcp) | `v0.1.0` | Read/careful-write over the fleet markdown-memory store |
-| `telemetry` | [selamy-labs/telemetry-mcp](https://github.com/selamy-labs/telemetry-mcp) | `v0.2.0` | Read-only queries over a configurable metrics backend (BigQuery-ready) |
+| `telemetry` | [selamy-labs/telemetry-mcp](https://github.com/selamy-labs/telemetry-mcp) | `537fa00d2ac9f082bacc98af45bff892b49ca9da` | Read-only queries over a configurable metrics backend (BigQuery-ready) |
 | `telemetry-emit` | [selamy-labs/telemetry-mcp](https://github.com/selamy-labs/telemetry-mcp) | `v0.2.0` | Write-scoped telemetry event emission for agent and CI instrumentation |
 | `dns` | [selamy-labs/dns-mcp](https://github.com/selamy-labs/dns-mcp) | `v0.1.0` | DNS provider operations exposed through typed MCP tools |
 
@@ -42,8 +42,8 @@ independently versioned repositories:
   scanner is the gate. This repo never references internal counterparts.
 - **Quality bar.** Each per-server repo carries branch protection + required CI +
   privacy/secret scan + a >=90% coverage floor (matches the public-repo standard).
-- **Versioned.** Servers are semver-tagged; the aggregator pins each by tag for
-  reproducible, pinned consumption.
+- **Versioned.** Servers are semver-tagged; the aggregator pins each to a release
+  revision for reproducible consumption.
 - **Distribution.** This repo is a Claude Code **plugin marketplace** for MCP
   servers (mirroring `agent-skills`), so workloads declare + pin natively rather
   than copying configs around.
@@ -53,5 +53,5 @@ independently versioned repositories:
 1. Build it in its own repo (`<name>-mcp`), Python-packaged, CI + coverage-gated,
    privacy-clean, semver-tagged. Internal/proprietary servers go in
    `internal-agent-mcp` instead.
-2. Add an entry to `mcp-servers.json` pinned to a release tag.
+2. Add an entry to `mcp-servers.json` pinned to an immutable release revision.
 3. CI here validates the manifests + secret-scans before merge.
